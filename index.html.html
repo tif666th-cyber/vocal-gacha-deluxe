@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vocal Gacha Deluxe</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #2b2b2b, #000);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+
+#gacha {
+  background: linear-gradient(180deg, #111, #1c1c1c);
+  border-radius: 20px;
+  padding: 40px;
+  width: 480px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(255, 180, 80, 0.25);
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 30px;
+}
+
+button {
+  margin-top: 25px;
+  padding: 16px 36px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff9800, #ffc107);
+  color: #000;
+  transition: transform 0.1s ease;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+.slot {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 12px;
+  background: #000;
+  font-size: 22px;
+  min-height: 40px;
+  animation: flicker 0.2s linear infinite;
+}
+
+.revealed {
+  animation: none;
+}
+
+.label {
+  margin-top: 15px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  opacity: 0.7;
+}
+
+.rarity {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.common { color: #aaa; }
+.rare { color: #4fc3f7; }
+.epic { color: #ce93d8; }
+.legendary { color: #ffca28; }
+
+@keyframes flicker {
+  0% { opacity: 0.2; }
+  50% { opacity: 0.8; }
+  100% { opacity: 0.2; }
+}
+</style>
+</head>
+<body>
+
+<div id="gacha">
+  <h1>🎤 Vocal Gacha Deluxe</h1>
+  <p>Click to pull your technique, theme, prompt & mindset!</p>
+
+  <button onclick="pullGacha()">🎁 Pull the Gacha</button>
+
+  <div class="label">VOCAL TECHNIQUE</div>
+  <div id="tech" class="slot"></div>
+  <div id="rarity" class="rarity"></div>
+
+  <div class="label">THEME WORD</div>
+  <div id="theme" class="slot"></div>
+
+  <div class="label">INTERPRETATION PROMPT</div>
+  <div id="prompt" class="slot"></div>
+
+  <div class="label">PERFORMANCE MINDSET</div>
+  <div id="mindset" class="slot"></div>
+</div>
+
+<script>
+const techniques = [
+  { name: "Breath Support", rarity: "common" },
+  { name: "Legato Phrasing", rarity: "common" },
+  { name: "Articulation & Clarity", rarity: "common" },
+  { name: "Head Voice Balance", rarity: "common" },
+  { name: "Chest Voice", rarity: "common" },
+
+  { name: "Resonance Focus", rarity: "rare" },
+  { name: "Dynamic Control", rarity: "rare" },
+  { name: "Vowel Shaping", rarity: "rare" },
+  { name: "Emotional Connection", rarity: "rare" },
+  { name: "Twang", rarity: "rare" },
+  { name: "Cry", rarity: "rare" },
+
+  { name: "Mix Voice", rarity: "epic" },
+  { name: "Bite", rarity: "epic" },
+  { name: "Scat", rarity: "epic" },
+  { name: "Advanced Interpretation", rarity: "epic" },
+
+  { name: "Belting (Controlled)", rarity: "legendary" },
+  { name: "Vocal Fry", rarity: "legendary" },
+  { name: "Extreme Range Exploration", rarity: "legendary" },
+  { name: "Highly Expressive Storytelling", rarity: "legendary" }
+];
+
+const themes = [
+  "LOVE","LOSS","LONGING","INTIMACY","DESIRE","HOPE",
+  "FREEDOM","HEARTBREAK","NOSTALGIA","INNER STRENGTH"
+];
+
+const prompts = [
+  "Sing as if this is a personal confession.",
+  "Imagine you are singing to one specific person.",
+  "Let the lyrics guide every vocal choice.",
+  "Build the emotion gradually from the first line.",
+  "Sing as if this is the last time you can say this.",
+  "Focus more on meaning than perfection.",
+  "Allow vulnerability to be audible."
+];
+
+const mindsets = [
+  "Confident","Vulnerable","Playful / Fun","Dramatic / Emotional",
+  "Intimate / Personal","Bold / Risk-taking","Reflective / Thoughtful",
+  "Aggressive / Powerful","Free / Improvisational","Flirty / Charismatic"
+];
+
+function randomItem(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function pullGacha() {
+  const techEl = document.getElementById("tech");
+  const rarityEl = document.getElementById("rarity");
+  const themeEl = document.getElementById("theme");
+  const promptEl = document.getElementById("prompt");
+  const mindsetEl = document.getElementById("mindset");
+
+  [techEl, themeEl, promptEl, mindsetEl].forEach(el => {
+    el.classList.remove("revealed");
+    el.textContent = "Rolling...";
+  });
+  rarityEl.textContent = "";
+
+  setTimeout(() => {
+    const tech = randomItem(techniques);
+    const theme = randomItem(themes);
+    const prompt = randomItem(prompts);
+    const mindset = randomItem(mindsets);
+
+    techEl.textContent = tech.name;
+    techEl.classList.add("revealed");
+
+    rarityEl.textContent = tech.rarity.toUpperCase();
+    rarityEl.className = "rarity " + tech.rarity;
+
+    themeEl.textContent = theme;
+    themeEl.classList.add("revealed");
+
+    promptEl.textContent = prompt;
+    promptEl.classList.add("revealed");
+
+    mindsetEl.textContent = mindset;
+    mindsetEl.classList.add("revealed");
+  }, 900);
+}
+</script>
+
+</body>
+</html>
